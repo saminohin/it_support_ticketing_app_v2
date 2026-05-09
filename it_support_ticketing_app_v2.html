@@ -1,0 +1,445 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+--bg1:#f5f5f3;--bg2:#fff;--bg3:#f0f0ee;
+--txt1:#1a1a1a;--txt2:#666;--txt3:#aaa;
+--bdr:rgba(0,0,0,0.1);--bdr2:rgba(0,0,0,0.2);
+--nav-act-bg:#E6F1FB;--nav-act-txt:#185FA5;
+--inp-bg:#fff;--card-bg:#fff;--search-bg:#f0f0ee;
+--stat-bg:#f0f0ee;--num-bg:#f0f0ee;--num-txt:#555;
+}
+.t-dark{
+--bg1:#111;--bg2:#1a1a1a;--bg3:#222;
+--txt1:#eee;--txt2:#aaa;--txt3:#555;
+--bdr:rgba(255,255,255,0.08);--bdr2:rgba(255,255,255,0.15);
+--nav-act-bg:#0C447C;--nav-act-txt:#B5D4F4;
+--inp-bg:#2a2a2a;--card-bg:#1f1f1f;--search-bg:#2a2a2a;
+--stat-bg:#222;--num-bg:#2a2a2a;--num-txt:#aaa;
+}
+.t-blue{
+--bg1:#0f1f3d;--bg2:#162340;--bg3:#1a2a4a;
+--txt1:#e8f0fe;--txt2:#93b4e8;--txt3:#4a6fa5;
+--bdr:rgba(100,160,255,0.12);--bdr2:rgba(100,160,255,0.25);
+--nav-act-bg:#1e3a6e;--nav-act-txt:#93c5fd;
+--inp-bg:#1a2a4a;--card-bg:#162340;--search-bg:#1a2a4a;
+--stat-bg:#1a2a4a;--num-bg:#1e3a6e;--num-txt:#93b4e8;
+}
+.app{display:flex;height:640px;border-radius:12px;overflow:hidden;border:0.5px solid var(--bdr);background:var(--bg1);color:var(--txt1);transition:background 0.25s,color 0.25s,border-color 0.25s;}
+.sidebar{width:210px;background:var(--bg2);border-right:0.5px solid var(--bdr);display:flex;flex-direction:column;padding:1rem;gap:3px;flex-shrink:0;transition:background 0.25s,border-color 0.25s;}
+.logo{font-size:15px;font-weight:500;color:var(--txt1);padding:0 0.5rem 1rem;border-bottom:0.5px solid var(--bdr);margin-bottom:0.5rem;display:flex;align-items:center;gap:8px;}
+.logo-icon{width:26px;height:26px;background:#378ADD;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-icon svg{width:14px;height:14px;fill:white;}
+.nav-label{font-size:10px;color:var(--txt3);padding:0.75rem 0.5rem 0.2rem;text-transform:uppercase;letter-spacing:0.05em;}
+.nav-item{padding:7px 10px;border-radius:8px;font-size:13px;cursor:pointer;color:var(--txt2);display:flex;align-items:center;gap:8px;transition:background 0.15s,color 0.15s;}
+.nav-item:hover{background:var(--bg3);color:var(--txt1);}
+.nav-item.active{background:var(--nav-act-bg);color:var(--nav-act-txt);font-weight:500;}
+.badge{background:#E24B4A;color:white;font-size:10px;border-radius:99px;padding:1px 6px;margin-left:auto;}
+.chat-badge{background:#378ADD;color:white;font-size:10px;border-radius:99px;padding:1px 6px;margin-left:auto;}
+.status-online{padding:7px 10px;font-size:11px;color:var(--txt3);display:flex;align-items:center;gap:6px;margin-top:auto;}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.topbar{background:var(--bg2);border-bottom:0.5px solid var(--bdr);padding:0.875rem 1.25rem;display:flex;align-items:center;gap:10px;flex-shrink:0;transition:background 0.25s,border-color 0.25s;}
+.topbar h1{font-size:15px;font-weight:500;color:var(--txt1);white-space:nowrap;}
+.search-wrap{flex:1;position:relative;}
+.search-wrap input{width:100%;padding:6px 10px 6px 30px;border-radius:8px;font-size:12px;border:0.5px solid var(--bdr2);background:var(--search-bg);color:var(--txt1);font-family:inherit;}
+.search-wrap input::placeholder{color:var(--txt3);}
+.search-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);fill:var(--txt3);}
+.btn{padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;border:0.5px solid var(--bdr2);background:var(--bg2);color:var(--txt1);transition:background 0.15s;font-family:inherit;}
+.btn:hover{background:var(--bg3);}
+.btn:disabled{opacity:0.4;cursor:default;}
+.btn-primary{background:#378ADD!important;color:white!important;border-color:#185FA5!important;}
+.btn-primary:hover{background:#185FA5!important;}
+.btn-sm{padding:4px 10px;font-size:11px;}
+.content{flex:1;overflow-y:auto;padding:1.25rem;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem;}
+.stat{background:var(--stat-bg);border-radius:8px;padding:0.875rem;transition:background 0.25s;}
+.stat-label{font-size:11px;color:var(--txt2);margin-bottom:5px;}
+.stat-value{font-size:22px;font-weight:500;}
+.red{color:#E24B4A;}.amber{color:#EF9F27;}.green{color:#639922;}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.875rem;}
+.section-header h2{font-size:13px;font-weight:500;color:var(--txt1);}
+.filters{display:flex;gap:6px;}
+.filter-btn{padding:4px 10px;border-radius:99px;font-size:11px;cursor:pointer;border:0.5px solid var(--bdr);background:var(--bg2);color:var(--txt2);}
+.filter-btn.active{background:var(--nav-act-bg);color:var(--nav-act-txt);border-color:var(--nav-act-txt);}
+.ticket-card{background:var(--card-bg);border:0.5px solid var(--bdr);border-radius:12px;padding:0.875rem 1rem;margin-bottom:8px;cursor:pointer;transition:border-color 0.15s,background 0.25s;}
+.ticket-card:hover{border-color:var(--bdr2);}
+.ticket-card.selected{border-color:#378ADD;}
+.ticket-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;}
+.ticket-title{font-size:13px;font-weight:500;color:var(--txt1);}
+.ticket-id{font-size:11px;color:var(--txt3);margin-top:2px;}
+.priority{font-size:10px;padding:2px 7px;border-radius:99px;font-weight:500;flex-shrink:0;}
+.priority.critical{background:#FCEBEB;color:#A32D2D;}
+.priority.high{background:#FAEEDA;color:#854F0B;}
+.priority.medium{background:#E6F1FB;color:#185FA5;}
+.priority.low{background:#EAF3DE;color:#3B6D11;}
+.ticket-meta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--txt2);}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:4px;}
+.dot.open{background:#E24B4A;}.dot.progress{background:#EF9F27;}.dot.resolved{background:#639922;}
+.num-badge{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:6px;margin-bottom:5px;background:var(--num-bg);color:var(--num-txt);}
+.form-wrap,.detail-card,.settings-card{background:var(--card-bg);border:0.5px solid var(--bdr);border-radius:12px;padding:1.25rem;display:flex;flex-direction:column;gap:0.875rem;transition:background 0.25s,border-color 0.25s;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group label{font-size:12px;color:var(--txt2);}
+.form-group input,.form-group textarea,.form-group select{padding:7px 9px;border-radius:8px;font-size:13px;font-family:inherit;border:0.5px solid var(--bdr2);background:var(--inp-bg);color:var(--txt1);}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--txt3);}
+.form-group textarea{resize:vertical;min-height:70px;}
+.form-row{display:flex;gap:8px;justify-content:flex-end;}
+.detail-row{display:flex;flex-direction:column;gap:3px;}
+.detail-row label{font-size:11px;color:var(--txt2);}
+.detail-row p{font-size:13px;color:var(--txt1);line-height:1.5;}
+.divider{height:0.5px;background:var(--bdr);margin:2px 0;}
+.empty{text-align:center;font-size:13px;padding:2rem;color:var(--txt3);}
+.highlight{background:#fef3cd;border-radius:3px;padding:0 2px;color:#1a1a1a;}
+.t-blue .highlight{background:#1e3a6e;color:#93c5fd;}
+
+.theme-options{display:flex;gap:10px;flex-wrap:wrap;}
+.theme-btn{padding:10px 18px;border-radius:8px;font-size:12px;cursor:pointer;font-weight:500;transition:all 0.15s;font-family:inherit;}
+.theme-btn:hover{transform:scale(1.03);}
+.th-light{background:#fff;color:#1a1a1a;border:2px solid rgba(0,0,0,0.15);}
+.th-dark{background:#1a1a1a;color:#eee;border:2px solid rgba(255,255,255,0.15);}
+.th-blue{background:#0f1f3d;color:#93c5fd;border:2px solid rgba(100,160,255,0.3);}
+.theme-btn.th-active{border-color:#378ADD;box-shadow:0 0 0 2px rgba(55,138,221,0.3);}
+.preview-dots{display:flex;gap:4px;margin-top:5px;justify-content:center;}
+.pdot{width:10px;height:10px;border-radius:50%;}
+
+.chat-wrap{display:flex;flex-direction:column;height:100%;}
+.chat-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:4px;}
+.chat-msg{display:flex;flex-direction:column;gap:3px;max-width:85%;}
+.chat-msg.me{align-self:flex-end;align-items:flex-end;}
+.chat-msg.other{align-self:flex-start;align-items:flex-start;}
+.msg-meta{font-size:10px;color:var(--txt3);display:flex;gap:6px;}
+.msg-bubble{padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.5;}
+.chat-msg.me .msg-bubble{background:#378ADD;color:white;border-radius:12px 12px 3px 12px;}
+.chat-msg.other .msg-bubble{background:var(--stat-bg);color:var(--txt1);border-radius:12px 12px 12px 3px;}
+.chat-input-row{display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--bdr);flex-shrink:0;}
+.chat-input-row input{flex:1;padding:8px 12px;border-radius:8px;font-size:13px;font-family:inherit;border:0.5px solid var(--bdr2);background:var(--inp-bg);color:var(--txt1);}
+.chat-input-row input::placeholder{color:var(--txt3);}
+.name-row{display:flex;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:0.5px solid var(--bdr);}
+.name-row input{flex:1;padding:6px 10px;border-radius:8px;font-size:12px;font-family:inherit;border:0.5px solid var(--bdr2);background:var(--inp-bg);color:var(--txt1);}
+.name-row input::placeholder{color:var(--txt3);}
+.online-pips{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--txt2);}
+.pip{width:7px;height:7px;border-radius:50%;background:#639922;}
+</style>
+
+<div class="app" id="app">
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 16 16"><path d="M2 3h12v2H2zm0 4h8v2H2zm0 4h6v2H2z"/></svg></div>
+      FixDesk
+    </div>
+    <span class="nav-label">Menu</span>
+    <div class="nav-item active" onclick="setView('dashboard')">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" onclick="setView('tickets')">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3h12v2H2zm0 4h8v2H2zm0 4h6v2H2z"/></svg>
+      All Tickets <span class="badge" id="open-count">3</span>
+    </div>
+    <div class="nav-item" onclick="setView('submit')">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 1v14M1 8h14"/></svg>
+      New Ticket
+    </div>
+    <div class="nav-item" onclick="setView('chat')">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1H2a1 1 0 00-1 1v9a1 1 0 001 1h2v3l4-3h6a1 1 0 001-1V2a1 1 0 00-1-1z"/></svg>
+      Discussion <span class="chat-badge" id="chat-badge" style="display:none">0</span>
+    </div>
+    <div class="nav-item" onclick="setView('settings')">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 10a2 2 0 100-4 2 2 0 000 4zm5.3-1a5.4 5.4 0 00.1-.9 5 5 0 00-.1-1l1.4-1-.9-1.5-1.6.6A5 5 0 0011 4.4l-.3-1.7H9.2L8.7 4.4A5 5 0 007 5.2L5.4 4.6 4.5 6l1.4 1a5 5 0 00-.1 1 5 5 0 00.1 1L4.5 10l.9 1.5 1.6-.6a5 5 0 001.7.8l.3 1.7h1.8l.3-1.7a5 5 0 001.7-.8l1.6.6.9-1.5-1.4-1z"/></svg>
+      Settings
+    </div>
+    <div class="status-online">
+      <span style="width:6px;height:6px;border-radius:50%;background:#639922;display:inline-block;"></span>
+      System online
+    </div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <h1 id="page-title">Dashboard</h1>
+      <div class="search-wrap">
+        <svg class="search-icon" width="13" height="13" viewBox="0 0 16 16"><path d="M11.7 10.3l2.9 2.9-1.4 1.4-2.9-2.9A6 6 0 112 8a6 6 0 019.7 2.3zm-1.5.5A4 4 0 104 8a4 4 0 006.2 2.8z"/></svg>
+        <input type="text" id="search-input" placeholder="Search ticket # or title..." oninput="onSearch(this.value)"/>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="setView('submit')">+ New Ticket</button>
+    </div>
+    <div class="content" id="main-content"></div>
+  </div>
+</div>
+
+<script>
+const THEMES=['light','dark','blue'];
+let theme='light';
+let chatName=localStorage.getItem('fd-name')||'';
+let unreadChat=0;
+let currentView='dashboard';
+let filter='All';
+let selectedId=null;
+let searchQuery='';
+
+let tickets=[
+  {id:'TK-001',num:'#10001',user:'Sarah M.',title:'Blue screen of death on startup',desc:'PC shows a blue screen every time Windows starts. Error: MEMORY_MANAGEMENT. Started after a Windows update yesterday.',priority:'Critical',status:'Open',date:'2 hours ago'},
+  {id:'TK-002',num:'#10002',user:'James K.',title:'WiFi keeps disconnecting',desc:'Internet drops every 10-15 minutes. Other devices on same network are fine. Tried restarting router.',priority:'High',status:'In Progress',date:'5 hours ago'},
+  {id:'TK-003',num:'#10003',user:'Priya R.',title:'Printer not detected',desc:'HP LaserJet not showing up in devices. Reinstalled drivers but still not working. Need to print urgent documents.',priority:'Medium',status:'Open',date:'1 day ago'},
+  {id:'TK-004',num:'#10004',user:'Tom B.',title:'Excel keeps crashing',desc:'Microsoft Excel crashes when opening files larger than 5MB. No error message, just closes suddenly.',priority:'Medium',status:'Open',date:'1 day ago'},
+  {id:'TK-005',num:'#10005',user:'Amara L.',title:'Keyboard keys sticking',desc:'Several keys sticking or not registering after a coffee spill. Space bar worst affected.',priority:'Low',status:'Resolved',date:'3 days ago'}
+];
+let nextNum=10006;
+
+let chatMessages=[
+  {name:'Support Bot',text:'Welcome to the FixDesk discussion board! Ask questions, share updates, or discuss open tickets here.',time:'System',isBot:true},
+  {name:'James K.',text:'Hey team, the WiFi issue (TK-002) seems to affect the 3rd floor only. Has anyone checked the access point?',time:'5h ago',isBot:false},
+  {name:'Priya R.',text:'TK-003 here — I really need that printer working by EOD for a client report.',time:'1h ago',isBot:false}
+];
+
+function applyTheme(t){
+  theme=t;
+  try{localStorage.setItem('fd-theme',t);}catch(e){}
+  const app=document.getElementById('app');
+  app.className='app '+(t==='dark'?'t-dark':t==='blue'?'t-blue':'');
+}
+
+function loadTheme(){
+  try{const s=localStorage.getItem('fd-theme');if(s&&THEMES.includes(s)){theme=s;}}catch(e){}
+  applyTheme(theme);
+}
+
+function setView(v){
+  currentView=v;
+  selectedId=null;
+  searchQuery='';
+  const si=document.getElementById('search-input');
+  if(si) si.value='';
+  if(v==='chat'){unreadChat=0;updateChatBadge();}
+  const navItems=document.querySelectorAll('.nav-item');
+  ['dashboard','tickets','submit','chat','settings'].forEach((name,i)=>{
+    if(navItems[i]) navItems[i].classList.toggle('active',name===v);
+  });
+  const titles={dashboard:'Dashboard',tickets:'All Tickets',submit:'New Ticket',chat:'Discussion Board',settings:'Settings',detail:'Ticket Details'};
+  document.getElementById('page-title').textContent=titles[v]||v;
+  render();
+}
+
+function onSearch(q){
+  searchQuery=q.trim().toLowerCase();
+  if(currentView!=='tickets'&&currentView!=='dashboard'&&currentView!=='detail'){
+    currentView='tickets';
+    document.querySelectorAll('.nav-item').forEach((el,i)=>el.classList.toggle('active',i===1));
+    document.getElementById('page-title').textContent='All Tickets';
+  }
+  render();
+}
+
+function updateChatBadge(){
+  const b=document.getElementById('chat-badge');
+  if(!b) return;
+  if(unreadChat>0){b.style.display='inline';b.textContent=unreadChat;}
+  else{b.style.display='none';}
+}
+
+function render(){
+  const c=document.getElementById('main-content');
+  const openCount=tickets.filter(t=>t.status==='Open').length;
+  const el=document.getElementById('open-count');
+  if(el) el.textContent=openCount;
+
+  if(currentView==='settings'){
+    c.innerHTML=`
+      <div class="settings-card">
+        <div><div style="font-size:13px;font-weight:500;color:var(--txt1);">Appearance</div>
+        <div style="font-size:12px;color:var(--txt2);margin-top:4px;">Choose your preferred theme. Your choice is saved automatically.</div></div>
+        <div class="divider"></div>
+        <div style="font-size:12px;color:var(--txt2);margin-bottom:8px;">Theme</div>
+        <div class="theme-options">
+          ${[
+            {key:'light',label:'Light',cls:'th-light',dots:['#fff','#f0f0ee','#378ADD']},
+            {key:'dark',label:'Dark',cls:'th-dark',dots:['#111','#1a1a1a','#378ADD']},
+            {key:'blue',label:'Blue',cls:'th-blue',dots:['#0f1f3d','#162340','#378ADD']}
+          ].map(th=>`
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+              <button class="theme-btn ${th.cls}${theme===th.key?' th-active':''}" onclick="applyTheme('${th.key}');render();">${th.label}</button>
+              <div class="preview-dots">${th.dots.map(d=>`<div class="pdot" style="background:${d};border:1px solid rgba(128,128,128,0.2);"></div>`).join('')}</div>
+            </div>`).join('')}
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:13px;font-weight:500;color:var(--txt1);margin-bottom:4px;">About</div>
+        <div style="font-size:12px;color:var(--txt2);">FixDesk v2.0 · IT Support Ticketing · Theme saved to browser</div>
+      </div>`;
+    return;
+  }
+
+  if(currentView==='chat'){
+    const msgs=chatMessages.map(m=>{
+      const isMe=m.name===chatName&&!m.isBot;
+      return`<div class="chat-msg ${isMe?'me':'other'}">
+        <div class="msg-meta"><span style="font-weight:500;">${m.name}</span><span>${m.time}</span></div>
+        <div class="msg-bubble">${m.text}</div>
+      </div>`;
+    }).join('');
+    c.innerHTML=`
+      <div class="chat-wrap" style="height:calc(100% - 0px);">
+        <div class="name-row">
+          <input type="text" id="chat-name" placeholder="Your name (set once)" value="${chatName}" oninput="chatName=this.value;try{localStorage.setItem('fd-name',chatName);}catch(e){}"/>
+          <div class="online-pips"><span class="pip"></span><span>${chatMessages.filter(x=>!x.isBot).length+1} online</span></div>
+        </div>
+        <div class="chat-messages" id="chat-msgs">${msgs}</div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Type a message... (Enter to send)" onkeydown="if(event.key==='Enter')sendChat();"/>
+          <button class="btn btn-primary btn-sm" onclick="sendChat()">Send</button>
+        </div>
+      </div>`;
+    setTimeout(()=>{const el=document.getElementById('chat-msgs');if(el)el.scrollTop=el.scrollHeight;},50);
+    return;
+  }
+
+  if(currentView==='submit'){
+    c.innerHTML=`
+      <div class="form-wrap">
+        <div class="form-group"><label>Your name</label><input type="text" id="sf-name" placeholder="e.g. John Smith"/></div>
+        <div class="form-group"><label>Problem summary</label><input type="text" id="sf-title" placeholder="e.g. PC won't turn on"/></div>
+        <div class="form-group"><label>Describe the issue in detail</label><textarea id="sf-desc" placeholder="When did it start? What have you tried? Any error messages?"></textarea></div>
+        <div class="form-group"><label>Priority</label>
+          <select id="sf-priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
+        </div>
+        <div class="form-row">
+          <button class="btn" onclick="setView('tickets')">Cancel</button>
+          <button class="btn btn-primary" onclick="submitFromPage()">Submit Ticket</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if(currentView==='detail'&&selectedId){
+    const t=tickets.find(x=>x.id===selectedId);
+    if(!t){setView('tickets');return;}
+    c.innerHTML=`
+      <div style="margin-bottom:10px;"><button class="btn btn-sm" onclick="setView('tickets')">← Back</button></div>
+      <div class="detail-card">
+        <div>
+          <span class="num-badge">${t.num}</span>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:4px;">
+            <div>
+              <div class="ticket-title" style="font-size:15px;margin-bottom:4px;">${t.title}</div>
+              <div class="ticket-id">Submitted by ${t.user} · ${t.date}</div>
+            </div>
+            <span class="priority ${t.priority.toLowerCase()}">${t.priority}</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="detail-row"><label>Status</label><p><span class="dot ${t.status==='Open'?'open':t.status==='In Progress'?'progress':'resolved'}"></span>${t.status}</p></div>
+        <div class="detail-row"><label>Ticket number</label><p>${t.num}</p></div>
+        <div class="detail-row"><label>Description</label><p>${t.desc}</p></div>
+        <div class="divider"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="updateStatus('Open')" ${t.status==='Open'?'disabled':''}>Reopen</button>
+          <button class="btn btn-sm" onclick="updateStatus('In Progress')" ${t.status==='In Progress'?'disabled':''}>In Progress</button>
+          <button class="btn btn-primary btn-sm" onclick="updateStatus('Resolved')" ${t.status==='Resolved'?'disabled':''}>Resolved</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if(currentView==='dashboard'&&!searchQuery){
+    const open=tickets.filter(t=>t.status==='Open').length;
+    const prog=tickets.filter(t=>t.status==='In Progress').length;
+    const res=tickets.filter(t=>t.status==='Resolved').length;
+    const crit=tickets.filter(t=>t.priority==='Critical'&&t.status!=='Resolved').length;
+    c.innerHTML=`
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Open</div><div class="stat-value red">${open}</div></div>
+        <div class="stat"><div class="stat-label">In progress</div><div class="stat-value amber">${prog}</div></div>
+        <div class="stat"><div class="stat-label">Resolved</div><div class="stat-value green">${res}</div></div>
+        <div class="stat"><div class="stat-label">Critical</div><div class="stat-value red">${crit}</div></div>
+      </div>
+      <div class="section-header"><h2>Recent tickets</h2></div>
+      ${tickets.slice(0,4).map(t=>ticketCard(t,'')).join('')}`;
+    return;
+  }
+
+  let list=filter==='All'?[...tickets]:tickets.filter(t=>t.status===filter);
+  if(searchQuery){
+    list=tickets.filter(t=>
+      t.num.toLowerCase().includes(searchQuery)||
+      t.id.toLowerCase().includes(searchQuery)||
+      t.title.toLowerCase().includes(searchQuery)||
+      t.user.toLowerCase().includes(searchQuery)
+    );
+  }
+  c.innerHTML=`
+    <div class="section-header">
+      <h2>${list.length} ticket${list.length!==1?'s':''} ${searchQuery?'matching "'+searchQuery+'"':''}</h2>
+      ${!searchQuery?`<div class="filters">
+        ${['All','Open','In Progress','Resolved'].map(f=>`<button class="filter-btn${filter===f?' active':''}" onclick="setFilter('${f}')">${f}</button>`).join('')}
+      </div>`:''}
+    </div>
+    ${list.length?list.map(t=>ticketCard(t,searchQuery)).join(''):'<div class="empty">No tickets found</div>'}`;
+}
+
+function highlight(text,q){
+  if(!q)return text;
+  const i=text.toLowerCase().indexOf(q);
+  if(i<0)return text;
+  return text.slice(0,i)+'<span class="highlight">'+text.slice(i,i+q.length)+'</span>'+text.slice(i+q.length);
+}
+
+function ticketCard(t,q){
+  const sc=t.status==='Open'?'open':t.status==='In Progress'?'progress':'resolved';
+  return`<div class="ticket-card${selectedId===t.id?' selected':''}" onclick="openDetail('${t.id}')">
+    <div style="margin-bottom:4px;"><span class="num-badge">${highlight(t.num,q)}</span></div>
+    <div class="ticket-top">
+      <div><div class="ticket-title">${highlight(t.title,q)}</div><div class="ticket-id">${t.id} · ${t.user}</div></div>
+      <span class="priority ${t.priority.toLowerCase()}">${t.priority}</span>
+    </div>
+    <div class="ticket-meta">
+      <span><span class="dot ${sc}"></span>${t.status}</span>
+      <span>${t.date}</span>
+    </div>
+  </div>`;
+}
+
+function setFilter(f){filter=f;render();}
+
+function openDetail(id){
+  selectedId=id;currentView='detail';
+  document.getElementById('page-title').textContent='Ticket Details';
+  render();
+}
+
+function updateStatus(s){
+  const t=tickets.find(x=>x.id===selectedId);
+  if(t) t.status=s;
+  render();
+}
+
+function submitFromPage(){
+  const name=document.getElementById('sf-name').value.trim();
+  const title=document.getElementById('sf-title').value.trim();
+  const desc=document.getElementById('sf-desc').value.trim();
+  const priority=document.getElementById('sf-priority').value;
+  if(!name||!title||!desc){alert('Please fill in all fields');return;}
+  const num=String(tickets.length+1).padStart(3,'0');
+  const ticketNum='#'+nextNum++;
+  tickets.unshift({id:'TK-'+num,num:ticketNum,user:name,title,desc,priority,status:'Open',date:'Just now'});
+  const auto={name:'Support Bot',text:'Ticket '+ticketNum+' submitted by '+name+': "'+title+'" — '+priority+' priority.',time:'Just now',isBot:true};
+  chatMessages.push(auto);
+  if(currentView!=='chat'){unreadChat++;updateChatBadge();}
+  setView('tickets');
+}
+
+function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const nameInp=document.getElementById('chat-name');
+  if(nameInp) chatName=nameInp.value.trim();
+  if(!chatName){alert('Please enter your name first');return;}
+  const text=inp.value.trim();
+  if(!text)return;
+  const now=new Date();
+  const time=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+  chatMessages.push({name:chatName,text,time,isBot:false});
+  inp.value='';
+  try{localStorage.setItem('fd-name',chatName);}catch(e){}
+  render();
+  setTimeout(()=>{const el=document.getElementById('chat-msgs');if(el)el.scrollTop=el.scrollHeight;},30);
+}
+
+loadTheme();
+render();
+</script>
